@@ -10,7 +10,7 @@
     <meta name="description" content="كل روابط Focus Barber Shop في مكان واحد: تواصل واتساب، موقعنا على الخريطة، تقييم جوجل، المنيو، ودفع سريع عبر InstaPay والمحفظة." />
 
     <!-- أيقونة التاب (تقدر تحط لينك صورة أو لوجو المحل) -->
-    <link rel="icon" type="image/png" href="images/logo.jpg" />
+    <link rel="icon" type="image/png" href="images/icon.png" />
 
     <!-- Google Font: IBM Plex Sans Arabic (خط عربي احترافي وواقعي جدًا) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,6 +19,7 @@
         rel="stylesheet" />
 
     <!-- Font Awesome للأيقونات -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
     <link rel="stylesheet" href="CSS/style.css" />
@@ -43,7 +44,8 @@
                     <div class="avatar-frame">
                         <!-- تقدر تغير اللينك ده بصورة لوجو المحل -->
                         <img src="images/logo.png"
-                            alt="شعار المحل" class="avatar" />
+                            alt="شعار المحل" class="avatar"
+                            width="900" height="427" decoding="async" fetchpriority="high" />
                         <span class="avatar-glint" aria-hidden="true"></span>
                     </div>
                 </div>
@@ -56,37 +58,37 @@
             <p id="bizBio" class="biz-bio">تجربة حلاقة وعناية متكاملة بتفاصيل دقيقة وأجواء مريحة.</p>
 
             <!-- حالة المحل التلقائية -->
-            <button id="hoursModalBtn" class="status-pill" type="button">
+            <button id="hoursModalBtn" class="status-pill" type="button" aria-haspopup="dialog">
                 <span class="status-dot" id="statusDot"></span>
                 <span id="statusText">جاري التحقق من المواعيد...</span>
-                <i class="fa-solid fa-chevron-down chevron-icon"></i>
+                <i class="fa-solid fa-chevron-down chevron-icon" aria-hidden="true"></i>
             </button>
         </section>
 
         <!-- الأزرار الأساسية للتواصل والموقع -->
         <section class="actions-list">
             <a href="https://wa.me/201110552727?text=السلام%20عليكم،%20حابب%20احجز%20ميعاد." target="_blank"
-                rel="noopener" class="action-card primary-whatsapp">
-                <div class="action-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                rel="noopener noreferrer" class="action-card primary-whatsapp">
+                <div class="action-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></div>
                 <div class="action-text">
                     <strong>تواصل عبر واتساب</strong>
                     <span>رد سريع للطلبات والاستفسارات</span>
                 </div>
-                <i class="fa-solid fa-arrow-left arrow-end"></i>
+                <i class="fa-solid fa-arrow-left arrow-end" aria-hidden="true"></i>
             </a>
 
             <div class="two-col-grid">
                 <a href="tel:+201110552727" class="action-card compact">
-                    <div class="action-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="action-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
                     <div class="action-text">
                         <strong>اتصال مباشر</strong>
                         <span>01110552727</span>
                     </div>
                 </a>
 
-                <a href="https://maps.app.goo.gl/EwLYenCKGaeWhg8f8" target="_blank" rel="noopener"
+                <a href="https://maps.app.goo.gl/EwLYenCKGaeWhg8f8" target="_blank" rel="noopener noreferrer"
                     class="action-card compact">
-                    <div class="action-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="action-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
                     <div class="action-text">
                         <strong>موقعنا على الخريطة</strong>
                         <span>الإبراهيمية، الإسكندرية</span>
@@ -95,21 +97,21 @@
             </div>
 
             <!-- زر التقييم على جوجل -->
-            <a href="https://search.google.com/local/writereview?placeid=ChIJDcQ9pofF9RQRcVYD43dHBZw" target="_blank" rel="noopener"
+            <a href="https://search.google.com/local/writereview?placeid=ChIJDcQ9pofF9RQRcVYD43dHBZw" target="_blank" rel="noopener noreferrer"
                 class="action-card review-card">
-                <div class="action-icon star-bg"><i class="fa-solid fa-star"></i></div>
+                <div class="action-icon star-bg" aria-hidden="true"><i class="fa-solid fa-star"></i></div>
                 <div class="action-text">
                     <strong>قيّم تجربتك على Google</strong>
                     <span>رأيك يفرق معانا ويساعدنا نطور خدمتنا</span>
                 </div>
-                <i class="fa-solid fa-arrow-left arrow-end"></i>
+                <i class="fa-solid fa-arrow-left arrow-end" aria-hidden="true"></i>
             </a>
         </section>
 
         <!-- قسم الدفع السريع -->
         <section class="payment-box reveal-section">
             <div class="section-header">
-                <i class="fa-solid fa-wallet"></i>
+                <i class="fa-solid fa-wallet" aria-hidden="true"></i>
                 <h2>الدفع السريع والتحويل</h2>
             </div>
 
@@ -123,15 +125,15 @@
                         <strong id="instapayVal" dir="ltr">abdallah.elgarhy3087@instapay</strong>
                     </div>
                     <button type="button" class="copy-btn" data-copy="instapayVal" data-msg="تم نسخ عنوان InstaPay">
-                        <i class="fa-regular fa-copy"></i>
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
                         <span>نسخ</span>
                     </button>
                 </div>
 
-                <!-- استبدل الرابط باللينك المباشر الخاص بحسابك من تطبيق InstaPay (مثال: https://ipn.eg/S/Elhagahmedcafe/instapay/XXXX) -->
-                <a href="https://ipn.eg/S/abdallah.elgarhy3087/instapay/4sr2zN" target="_blank" rel="noopener"
+                <!-- استبدل الرابط باللينك المباشر الخاص بحسابك من تطبيق InstaPay -->
+                <a href="https://ipn.eg/S/abdallah.elgarhy3087/instapay/4sr2zN" target="_blank" rel="noopener noreferrer"
                     class="direct-pay-btn instapay-direct" data-direct-copy="instapayVal"
-                    data-pay-msg="تم نسخ الحساب Elhagahmedcafe@instapay وجاري فتح InstaPay">
+                    data-pay-msg="تم نسخ الحساب abdallah.elgarhy3087@instapay وجاري فتح InstaPay">
                     <span class="direct-pay-main">
                         <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                         <span>الدفع المباشر عبر تطبيق InstaPay</span>
@@ -144,7 +146,7 @@
                         data-qr-label="InstaPay" aria-expanded="false"
                         aria-controls="instapayQrBox">
                         <span class="qr-btn-label">
-                            <i class="fa-solid fa-qrcode"></i>
+                            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
                             <span class="qr-btn-text">إظهار QR كود InstaPay</span>
                         </span>
                         <i class="fa-solid fa-chevron-down qr-chevron" aria-hidden="true"></i>
@@ -154,7 +156,7 @@
                         <div class="inline-qr-inner">
                             <div class="inline-qr-frame">
                                 <!-- ضع رابط أو مسار صورة QR كود InstaPay هنا -->
-                                <img src="images/qr-instapay.jpeg" class="inline-qr-img" alt="QR كود InstaPay" />
+                                <img src="images/qr-instapay.jpeg" class="inline-qr-img" alt="QR كود InstaPay" width="969" height="969" loading="lazy" decoding="async" />
                             </div>
                             <span class="inline-qr-caption">امسح الكود للتحويل على InstaPay</span>
                         </div>
@@ -165,14 +167,14 @@
 
         <!-- السوشيال ميديا -->
         <section class="social-section reveal-section">
-            <a href="https://www.facebook.com/share/1dMrdfzmf2/" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
-                <i class="fa-brands fa-facebook-f"></i>
+            <a href="https://www.facebook.com/share/1dMrdfzmf2/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
             </a>
-            <a href="https://www.instagram.com/focu.s9867?utm_source=qr&fqnt=MTc1amlkbTZocDR0cQ==" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
+            <a href="https://www.instagram.com/focu.s9867?utm_source=qr&fqnt=MTc1amlkbTZocDR0cQ==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="https://www.tiktok.com/@.focus.barbershop?_r=1&_t=ZS-9CECTBTu881" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">
-                <i class="fa-brands fa-tiktok"></i>
+            <a href="https://www.tiktok.com/@.focus.barbershop?_r=1&_t=ZS-9CECTBTu881" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
             </a>
         </section>
 
@@ -180,16 +182,16 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>Focus Barber Shop — ٣١ الأعشي، الإبراهيمية، الإسكندرية</p>
+            <p>Focus Barber Shop — ٣١ الأعشي عموميي، الإبراهيمية، الإسكندرية</p>
         </div>
     </footer>
 
     <!-- نافذة مواعيد العمل -->
-    <div id="hoursModal" class="modal" aria-hidden="true">
+    <div id="hoursModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="hoursModalTitle" aria-hidden="true">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>مواعيد العمل الرسمية</h3>
-                <button class="close-modal" data-close="hoursModal">&times;</button>
+                <h3 id="hoursModalTitle">مواعيد العمل الرسمية</h3>
+                <button type="button" class="close-modal" data-close="hoursModal" aria-label="إغلاق">&times;</button>
             </div>
             <!--
                 أمثلة ضبط مواعيد الفتح والإغلاق مباشرة من HTML (تحدّث حالة المحل تلقائياً):
@@ -206,7 +208,7 @@
             <ul class="hours-list">
                 <li data-days="sun,mon,tue,wed,thu,fri,sat" data-open="12:00" data-close="01:00">
                     <span>الأحد - السبت</span>
-                    <strong>012:00 PM — 1:00 AM</strong>
+                    <strong>12:00 م – 01:00 ص</strong>
                 </li>
                 
                 <!-- مثال ليوم إجازة:
@@ -236,9 +238,9 @@
     </div>
 
     <!-- إشعار النسخ (Toast) -->
-    <div id="toast" class="toast" role="status"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="JS/main.js"></script>
+    <script src="JS/main.js" defer></script>
 </body>
 
 </html>

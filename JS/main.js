@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const toast = document.getElementById("toast");
     let toastTimer;
     function showToast(message) {
+        if (!toast) return;
         toast.textContent = message;
         toast.classList.add("show");
         clearTimeout(toastTimer);
@@ -315,22 +316,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
     updateOpenStatus();
     setInterval(updateOpenStatus, 60000);
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+            updateOpenStatus();
+        }
+    });
 
     // 5. التحكم في النوافذ المنبثقة (Modals)
+    let lastFocusedElement = null;
+
     function openModal(id) {
         const modal = document.getElementById(id);
         if (!modal) return;
+        lastFocusedElement = document.activeElement;
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const closeBtn = modal.querySelector(".close-modal");
+        if (closeBtn) closeBtn.focus();
     }
     function closeModal(id) {
         const modal = document.getElementById(id);
         if (!modal) return;
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
+        if (!document.querySelector(".modal.open")) {
+            document.body.style.overflow = "";
+        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+        }
     }
 
-    document.getElementById("hoursModalBtn").addEventListener("click", () => openModal("hoursModal"));
+    const hoursModalBtn = document.getElementById("hoursModalBtn");
+    if (hoursModalBtn) {
+        hoursModalBtn.addEventListener("click", () => openModal("hoursModal"));
+    }
 
     document.querySelectorAll(".close-modal").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
@@ -348,40 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // صندوق المنيو: إظهار وإخفاء صورة المنيو أسفل الصندوق + نافذة التكبير
-    const menuBox = document.getElementById("menuBox");
-    const menuToggleBtn = document.getElementById("menuToggleBtn");
-    const menuPhotoPanel = document.getElementById("menuPhotoPanel");
-    const menuToggleLabel = document.getElementById("menuToggleLabel");
-    const menuToggleHint = document.getElementById("menuToggleHint");
-    const menuPhotoZoomBtn = document.getElementById("menuPhotoZoomBtn");
-    const menuZoomBtn = document.getElementById("menuZoomBtn");
-
-    if (menuBox && menuToggleBtn && menuPhotoPanel) {
-        menuToggleBtn.addEventListener("click", () => {
-            const isOpen = menuPhotoPanel.classList.toggle("is-open");
-            menuBox.classList.toggle("is-open", isOpen);
-            menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
-            menuPhotoPanel.setAttribute("aria-hidden", String(!isOpen));
-
-            if (menuToggleLabel) {
-                menuToggleLabel.textContent = isOpen ? "إخفاء" : "عرض";
-            }
-            if (menuToggleHint) {
-                menuToggleHint.textContent = isOpen
-                    ? "اضغط لإخفاء صورة المنيو"
-                    : "اضغط هنا لعرض صورة المنيو الكاملة";
-            }
-        });
-    }
-
-    [menuPhotoZoomBtn, menuZoomBtn].forEach((btn) => {
-        if (btn) {
-            btn.addEventListener("click", () => openModal("menuImageModal"));
-        }
-    });
-
-    // إظهار وإخفاء QR Code تحت انستا باي والمحفظة بسلاسة
+    // إظهار وإخفاء QR Code تحت انستا باي بسلاسة
     document.querySelectorAll(".qr-toggle-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             const panelId = btn.getAttribute("data-qr-target");
@@ -442,24 +431,40 @@ document.addEventListener("DOMContentLoaded", () => {
         const avatarWrapper = document.querySelector(".avatar-wrapper");
         const avatarFrame = document.querySelector(".avatar-frame");
         if (avatarWrapper && avatarFrame) {
+            let avatarRaf = 0;
             avatarWrapper.addEventListener("mousemove", (e) => {
-                const rect = avatarWrapper.getBoundingClientRect();
-                const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                const ny = (e.clientY - rect.top) / rect.height - 0.5;
-                avatarFrame.style.setProperty("--tilt-y", `${(nx * 8).toFixed(2)}deg`);
-                avatarFrame.style.setProperty("--tilt-x", `${(-ny * 6).toFixed(2)}deg`);
+                if (avatarRaf) return;
+                const { clientX, clientY } = e;
+                avatarRaf = requestAnimationFrame(() => {
+                    avatarRaf = 0;
+                    const rect = avatarWrapper.getBoundingClientRect();
+                    const nx = (clientX - rect.left) / rect.width - 0.5;
+                    const ny = (clientY - rect.top) / rect.height - 0.5;
+                    avatarFrame.style.setProperty("--tilt-y", `${(nx * 8).toFixed(2)}deg`);
+                    avatarFrame.style.setProperty("--tilt-x", `${(-ny * 6).toFixed(2)}deg`);
+                });
             });
             avatarWrapper.addEventListener("mouseleave", () => {
+                if (avatarRaf) {
+                    cancelAnimationFrame(avatarRaf);
+                    avatarRaf = 0;
+                }
                 avatarFrame.style.setProperty("--tilt-y", "0deg");
                 avatarFrame.style.setProperty("--tilt-x", "0deg");
             });
         }
 
         document.querySelectorAll(".action-card").forEach((card) => {
+            let cardRaf = 0;
             card.addEventListener("mousemove", (e) => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-                card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                if (cardRaf) return;
+                const { clientX, clientY } = e;
+                cardRaf = requestAnimationFrame(() => {
+                    cardRaf = 0;
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty("--mx", `${clientX - rect.left}px`);
+                    card.style.setProperty("--my", `${clientY - rect.top}px`);
+                });
             });
         });
     }
