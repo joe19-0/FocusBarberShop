@@ -331,7 +331,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.getElementById("hoursModalBtn").addEventListener("click", () => openModal("hoursModal"));
-    document.getElementById("menuModalBtn").addEventListener("click", () => openModal("menuModal"));
 
     document.querySelectorAll(".close-modal").forEach((btn) => {
         btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));

@@ -993,13 +993,14 @@ body::before {
 }
 
 .instapay-direct {
-    background: linear-gradient(135deg, #5c2d91, #7c3aed);
+    background: var(--accent);
     color: #ffffff;
-    border: 1px solid rgba(124, 58, 237, 0.4);
+    border: 1px solid var(--accent);
 }
 
 .instapay-direct:hover {
-    background: linear-gradient(135deg, #4e247d, #6d28d9);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
 }
 
 .wallet-direct {
